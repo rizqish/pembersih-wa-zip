@@ -1,0 +1,21 @@
+name: Uji Mandiri
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifikasi:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jalankan suite tes otomatis
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\tes\uji-mandiri.ps1
